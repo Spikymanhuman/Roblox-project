@@ -1,0 +1,19 @@
+POLISH PASS: make it look and feel PREMIUM.
+
+Re-read docs/ART_DIRECTION.md and docs/ANIMATION_AND_JUICE.md and compare the current game to them and to the images in concept/. If you're connected through MCP, use screen_capture of the hub, a throw, a catch reveal, the shop and the HUD on a phone-size view.
+
+1. List every gap you find (visuals, lighting, UI style, animations, sounds, haptics, performance), ranked by how much it improves the feel.
+2. Fix them in that order:
+   - lighting values exact
+   - every UI element on UIStyle (rounded corners, UIStroke, UIGradient, shadow, FredokaOne)
+   - every button on UIAnimator.BindButton
+   - all panels PopIn/PopOut
+   - numbers CountUp
+   - cash FlyTo
+   - full throw and catch juice sequences
+   - pen idle animations
+   - rarity dressing on critters
+   - sounds on every action
+   - Reduced motion respected
+3. Keep performance OK on phones: cap particles, client-only animations, StreamingEnabled.
+4. Show me before/after screenshots (if MCP is connected) and a test list. Don't change game balance or numbers. Then stop.

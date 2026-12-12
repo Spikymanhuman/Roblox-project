@@ -1,0 +1,7 @@
+Something is wrong.
+What I did: [steps]
+What I expected: [expected]
+What happened: [what you saw]
+Output window (red/yellow lines): [paste]
+
+Find the cause (use MCP to playtest and read the console if you're connected), fix ONLY that, explain in simple words what was wrong, and don't change other features. Then give me a short re-test checklist and stop.

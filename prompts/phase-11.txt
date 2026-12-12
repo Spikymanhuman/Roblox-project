@@ -1,0 +1,24 @@
+PHASE 11: PUBLISHING PIPELINE AND LAUNCH
+
+Goal: Astra can save versions by itself; the owner approves releases.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 11). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: scripts/publish.ps1, scripts/publish.sh (or publish.mjs), .env.example, .gitignore, docs/PUBLISHING.md
+
+Build:
+- Write the publish scripts exactly as specified in docs/PUBLISHING.md (rojo build → POST to the Open Cloud place versions endpoint, Saved by default, Published only with explicit confirmation).
+- Do a Saved test upload and confirm the new version in Creator Hub → place → Version History.
+- Prepare the launch checklist (icon, thumbnails, description, maturity questionnaire) from docs/reference/lasso_critters_game_plan.md section 9.
+- ASK the owner before any Published release.
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. publish -Type Saved prints a version number.
+2. The key never appears in any file, commit or output.
+3. The owner says 'yes, publish' before a Published run.

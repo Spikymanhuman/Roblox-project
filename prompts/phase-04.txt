@@ -1,0 +1,26 @@
+PHASE 04: CATCHING AND THE PEN
+
+Goal: Throws catch critters that live and bounce in your pen and earn cash.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 04). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: Services/CatchService, Services/PenService, Controllers/PenVisuals, critter models in ReplicatedStorage.Assets.Critters, Controllers/UIController (reveal banner)
+
+Build:
+- Make the 15 MVP critter models per ART_DIRECTION section 5 (AI generation or parts), each a Model with PrimaryPart Root, named by critter Id. Variants are applied by code (Golden material, Giant scale, Rainbow highlight).
+- CatchService: starter catch (first throw ever = Normal PuffballSheep), rarity roll with rope luck, variant roll, Index update (IsNew flag).
+- PenService: capacity (PenSlots + ExtraPen pass), AddCritter / pen-full handling, SellCritter, income tick every 1 s with the full GAME_SPEC income formula, state push.
+- Full catch moment from ANIMATION_AND_JUICE section 4 (hit-stop, rarity flash, burst, critter pop, reveal banner, fly to pen, income float, coin FlyTo).
+- PenVisuals (client): idle bob, wander hops, blink, happy hop; max 24 animated per pen; animate only within 120 studs.
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. The first throw on a fresh save catches a Puffball Sheep with a full reveal.
+2. Cash goes up each second by the shown income.
+3. Fill the pen: the pen-full popup appears; selling pays 30 s of income.
+4. 3 clients: everyone sees everyone's pen critters bobbing.

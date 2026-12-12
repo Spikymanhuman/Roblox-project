@@ -1,0 +1,24 @@
+PHASE 00: SETUP AND SKELETON
+
+Goal: Create the project structure and GameConfig so every later phase has a home.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 00). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: default.project.json (Rojo mode), src/shared/GameConfig, Format, Meter, Rarity; src/server/Main.server; src/client/Main.client; empty service/controller modules with Init/Start; assets/Map.rbxm placeholder; .gitignore
+
+Build:
+- Ask the owner which setup mode (A MCP / B Rojo / C manual) and adapt.
+- Put EVERY number from docs/GAME_SPEC.md into GameConfig, plus lookup tables (critter by id, critters by zone and rarity) and startup asserts (rarity weights sum to 100, one critter per zone and rarity).
+- Write Meter (position/power/perfect/multiplier/sweet-spot bounds) and Rarity (roll tier with free luck and min rank, roll variant) exactly as the spec says.
+- Main scripts that require every module, call Init(services), then Start().
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. Play: no errors in Output.
+2. In the command bar, require GameConfig and print the critter count (30) and the CashPerSecond of SunnyGoat (50).
+3. Explorer matches the AGENTS.md layout.

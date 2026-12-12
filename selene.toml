@@ -1,0 +1,5 @@
+std = "roblox"
+
+[lints]
+# The project style keeps short statements on one line.
+multiple_statements = "allow"

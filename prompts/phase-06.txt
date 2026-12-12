@@ -1,0 +1,24 @@
+PHASE 06: UI SYSTEM AND HUD POLISH
+
+Goal: Every screen meets the premium bar on phone and PC.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 06). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: shared/UIStyle, shared/UIAnimator (complete), Controllers/HudController, UIController, SettingsController
+
+Build:
+- Finish UIAnimator with every function in ANIMATION_AND_JUICE section 2.
+- HUD per GAME_SPEC section 16: cash pill with CountUp + Punch, income line, critter count pill, side buttons, toasts, welcome-back popup.
+- Safe areas (ScreenInsets CoreUISafeInsets), UIScale by viewport, DisplayOrder layering, max 2 panels open.
+- Settings: music/SFX volume, reduced motion, vibration toggle (saved in data).
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. Device emulator: iPhone SE, a big phone, a tablet, and 1080p PC all look clean, with nothing under the notch.
+2. Every button bounces on hover/press and makes a click sound.
+3. Earning cash animates smoothly and never jumps.

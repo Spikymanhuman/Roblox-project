@@ -1,0 +1,25 @@
+PHASE 03: LASSO THROW
+
+Goal: The core action feels amazing and can't be cheated.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 03). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: Services/LassoService, Controllers/LassoController, Controllers/CameraFX, shared/UIStyle, shared/UIAnimator (first version), Controllers/SoundController (placeholders)
+
+Build:
+- Server-timed meter exactly as AGENTS.md security rule 2; 0.8 s cooldown; 8 s max hold; distance formula and zone clamp from GAME_SPEC section 3.
+- Client: THROW button (bottom-right, 48 px+) + E key + gamepad R2, hold to show the meter (gradient bar, glowing centre sweet spot, needle drawn from server time), release to throw.
+- All throw juice from ANIMATION_AND_JUICE section 3: wind-up spin, FOV 70→66, release FOV punch, camera shake, PERFECT text, parabolic rope Beam arc with flight time 0.25 + d/400 s, dust and ground ring on landing.
+- For now, ThrowResult shows the zone name and distance in a toast.
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. Releasing in the centre shows PERFECT and throws noticeably farther.
+2. Spamming the button can't throw faster than every 0.8 s.
+3. Throws never pass the Meadow edge (90) while Forest is locked.
+4. Studio exploit test: firing ReleaseThrow without starting does nothing.

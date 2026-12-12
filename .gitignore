@@ -1,0 +1,27 @@
+# Build output
+build/
+*.rbxl.lock
+*.rbxlx.lock
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+sourcemap.json
+
+# Local credentials and local test copies
+roblox_api_key.txt
+*.backup.rbxl
+*.backup.rbxlx
+
+# Added for repo export
+*.rbxl
+*.rbxlx
+__pycache__/
+*.pyc

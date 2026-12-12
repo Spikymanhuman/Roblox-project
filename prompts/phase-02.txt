@@ -1,0 +1,25 @@
+PHASE 02: WORLD AND PREMIUM LIGHTING
+
+Goal: A gorgeous ranch hub, 6 plots and the 3 MVP zones that already look like the concept art.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 02). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: Workspace.Map (built in Studio via MCP or by the owner), assets/Map.rbxm export, Services/LightingService, Services/PlotService
+
+Build:
+- Build the hub, a half-ring of 6 plots (each with a wooden throwing deck + ThrowSpot part facing its own lane, a fenced Pen with a bounded floor, a training post, and a nameplate sign), and zone bands (Meadow 0–90, Forest 90–180, Desert 180–300 studs from each ThrowSpot) with landmarks, signs and locked-gate barriers per ART_DIRECTION.
+- LightingService applies every Lighting/Atmosphere/Bloom/ColorCorrection/SunRays/DepthOfField/Clouds value from ART_DIRECTION and exposes event presets (Stampede, Rebirth) with 1.5 s tweens.
+- PlotService assigns a free plot on join, sets the owner name on the sign, spawns the player on their deck, frees the plot on leave, and exposes GetThrowCFrame(player).
+- Turn StreamingEnabled on; keep the part count reasonable.
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. Play: you spawn on your own deck facing your lane, with your name on the sign.
+2. Clients and Servers with 3 players: each gets a different plot.
+3. screen_capture (or a screenshot) looks like concept/01_ranch_hub.jpg: warm, bright, soft shadows, clear zone colours.
+4. Export Workspace.Map to assets/Map.rbxm (Rojo mode).

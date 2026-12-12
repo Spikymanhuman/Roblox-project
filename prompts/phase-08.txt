@@ -1,0 +1,23 @@
+PHASE 08: STAMPEDE, DOUBLE LASSO, REBIRTH
+
+Goal: The social, clip-worthy moments.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 08). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: Services/EventService, Controllers/StampedeController, LassoService (pairing), ShopService (Rebirth), LightingService presets
+
+Build:
+- Stampede state machine (interval 1,200 s, 90 s in Studio; 30 s warning; 120 s active), StampedeState broadcast, server catch boost (min rank 3, variants ×3), full VFX/lighting/music per ANIMATION_AND_JUICE section 6.
+- Double Lasso pairing per GAME_SPEC section 12 (two PERFECT throws within 1.0 s, friend luck bonus via pcall IsFriendsWith, one pair per throw) + banner for both players.
+- Rebirth: cost formula, requires Desert, exact reset/keep lists, confirm dialog, rebirth cinematic per ANIMATION_AND_JUICE section 7.
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. In Studio a stampede starts within about 90 s; every throw during it is Rare or better.
+2. Two clients throwing PERFECT at the same time both get DOUBLE LASSO.
+3. Rebirth resets exactly the listed fields, and income is 25% higher per rebirth afterwards.

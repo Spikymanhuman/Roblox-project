@@ -1,0 +1,24 @@
+PHASE 01: DATA AND NETWORKING FOUNDATION
+
+Goal: Safe saving and secure remotes before any gameplay exists.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 01). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: Services/Net, Services/DataService, Services/PenService (state push + leaderstats only)
+
+Build:
+- Net: creates ReplicatedStorage.Remotes with every remote in AGENTS.md; token-bucket rate limits; argument count, type and range checks; pcall around handlers.
+- DataService: everything in the AGENTS.md DataStore rules (session lock, retries, kick/Studio fallback, reconcile, autosave, release, BindToClose, double-save guards), plus OnLoaded/GetData/WaitForData/SaveNow APIs.
+- leaderstats Cash and Caught; DataUpdated sends the full snapshot on load.
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. Enable Game Settings → Security → Studio Access to API Services.
+2. Play, then use the command bar to add 500 Cash on the server; Stop; Play again: the cash is still there.
+3. Turn API access off: Studio warns and says saving is disabled (no crash).
+4. Fire a remote with bad arguments from the client command bar: it's ignored, and the server doesn't error.

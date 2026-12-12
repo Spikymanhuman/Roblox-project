@@ -1,0 +1,25 @@
+PHASE 05: SHOP, UPGRADES, TRAINING, ZONE GATES
+
+Goal: The progression economy.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 05). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: Services/ShopService, Services/TrainingService, Controllers/ShopController, Controllers/HudController
+
+Build:
+- BuyItem ids: Rope (next tier), PenSlots, PenMultiplier, TrainingTier, Zone:Forest / Zone:Desert (later zones too), Rebirth (logic in phase 08, button hidden until then).
+- Server checks: item exists, prerequisites met (in-order ropes, previous zone unlocked), enough cash, max levels; costs from GameConfig formulas.
+- Training: TrainRep only within 14 studs of your post, 0.3 s cooldown, +StrengthPerRep; bale-toss animation and +N popup.
+- Shop UI: tabs Ropes / Pen / Training / Zones (Robux tab later), cards with Buy/Owned/Locked states, Shine on affordable buttons, Shake + bonk when you can't afford.
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. Buy the Sturdy Rope at 500: cash drops by 500 and throws reach farther.
+2. Buying with too little cash shakes the button; the server rejects it (check the Output log).
+3. Unlock Forest at 2,500: throws now land there and catch Forest critters.
+4. Training from far away does nothing.

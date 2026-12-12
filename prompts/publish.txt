@@ -1,0 +1,5 @@
+PUBLISH (Saved test first)
+
+Follow docs/PUBLISHING.md. Check that ROBLOX_API_KEY is set (don't print it) and that .env has ROBLOX_UNIVERSE_ID and ROBLOX_PLACE_ID. Make sure assets/Map.rbxm is up to date, then run the publish script with versionType=Saved and tell me the version number.
+
+Do NOT run a Published release. When I want players to get it, I will say exactly: "yes, publish". Then you run it with versionType=Published and tell me the version number.

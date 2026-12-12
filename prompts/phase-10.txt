@@ -1,0 +1,24 @@
+PHASE 10: POLISH PASS, PERFORMANCE, SECURITY REVIEW
+
+Goal: Go from 'works' to 'premium'.
+
+Follow AGENTS.md and docs/PHASES.md (Phase 10). Use docs/GAME_SPEC.md numbers, docs/ART_DIRECTION.md visuals, docs/ANIMATION_AND_JUICE.md animation values.
+
+Files / places: everything
+
+Build:
+- Run prompts/polish-pass.txt.
+- Security: list every remote, what a cheater could send, and prove the server rejects it.
+- Performance: 6 clients plus a Stampede. Check part counts, script activity, memory; cap particles; client-only animations.
+- DataStore edge cases: leave during load, quick rejoin into another server, server shutdown.
+
+When done:
+- If you're connected to Studio (MCP), playtest it yourself first and fix any errors.
+- Give me: what you built (simple words), my test checklist, what to watch in Output, and a backup reminder.
+- If tests pass on your side, you may run the publish script with versionType=Saved (once it exists). NEVER do a Published release without asking me.
+- Then STOP and wait for me to say "next".
+
+My acceptance tests:
+1. 10-minute session with zero errors.
+2. Screenshots of the hub, throw, reveal, shop and stampede match the concept art quality.
+3. The owner's friends playtest and say it feels good.
